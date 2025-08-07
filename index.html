@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topic Listing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background: #f7f9fc;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(to right, #3a9ad9, #2e69c7);
+      padding: 60px 20px;
+      color: white;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .search-bar {
+      margin-top: 20px;
+    }
+    .search-bar input {
+      padding: 10px;
+      width: 300px;
+      border-radius: 5px;
+      border: none;
+    }
+    .search-bar button {
+      padding: 10px 20px;
+      border: none;
+      background: #fff;
+      color: #2e69c7;
+      border-radius: 5px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    .topics, .faq, .contact {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .topics h2, .faq h2, .contact h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .how-it-works {
+      background: linear-gradient(to right, rgba(58, 154, 217, 0.9), rgba(46, 105, 199, 0.9)), url('https://images.unsplash.com/photo-1531497865142-4871f1e9fced');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .how-it-works h2 {
+      margin-bottom: 40px;
+    }
+    .step {
+      margin-bottom: 20px;
+    }
+    .faq div, .contact div {
+      margin-bottom: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #e9edf2;
+      font-size: 0.9rem;
+    }
+    iframe {
+      width: 100%;
+      border: none;
+      height: 200px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Discover. Learn. Enjoy</h1>
+    <p>Platform for creatives around the world</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Design, Code, Marketing, Finance ...">
+      <button onclick="searchTopics()">Search</button>
+    </div>
+  </header>
+
+  <section class="topics">
+    <h2>Browse Topics</h2>
+    <div class="cards" id="topicCards">
+      <div class="card">Web Design</div>
+      <div class="card">Graphic</div>
+      <div class="card">Logo Design</div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <h2>How does it work?</h2>
+    <div class="step">Search your favourite topic</div>
+    <div class="step">Bookmark & Keep it for yourself</div>
+    <div class="step">Read & Enjoy</div>
+    <button onclick="window.open('https://youtube.com')">Check out Youtube</button>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div><strong>What is Topic Listing?</strong><br>Topic Listing is a Bootstrap 5 CSS template...</div>
+    <div><strong>How to find a topic?</strong></div>
+    <div><strong>Does it need to be paid?</strong></div>
+  </section>
+
+  <section class="contact">
+    <h2>Get in touch</h2>
+    <div><strong>Head office:</strong> Bay St, San Francisco, CA</div>
+    <iframe src="https://maps.google.com/maps?q=san%20francisco&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Topic Listing Center. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function searchTopics() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll("#topicCards .card");
+      cards.forEach(card => {
+        const topic = card.textContent.toLowerCase();
+        card.style.display = topic.includes(input) ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
